@@ -1,36 +1,157 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 NextFlow AI – Visual Workflow Builder
 
-## Getting Started
+## 📌 Project Overview
 
-First, run the development server:
+NextFlow AI is a **visual AI workflow builder** where users can create and run AI workflows by connecting different nodes.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+It allows users to:
+
+* Input data
+* Pass data between nodes
+* Run AI processing
+* View results visually
+
+---
+
+## 🧠 Features
+
+* 🔹 Drag & drop workflow canvas
+* 🔹 Connect nodes visually
+* 🔹 Text input node
+* 🔹 LLM (AI) processing node
+* 🔹 Output display node
+* 🔹 Real-time data flow between nodes
+* 🔹 AI response using Google Gemini API
+
+---
+
+## 🏗️ Tech Stack
+
+* **Frontend:** Next.js (React), React Flow, Tailwind CSS
+* **Backend:** Next.js API Routes
+* **AI Integration:** Google Gemini API
+* **Authentication:** Clerk
+* **Deployment:** Vercel
+
+---
+
+## 🔄 How It Works
+
+### Step-by-step flow:
+
+1. User types input in **Text Node**
+2. Connect nodes:
+
+   ```
+   Text Node → LLM Node → Output Node
+   ```
+3. Data flows through connections
+4. Click **Run** on LLM Node
+5. Request goes to backend API
+6. Backend calls **Gemini AI**
+7. AI returns response
+8. Output is displayed in:
+
+   * LLM Node
+   * Output Node
+
+---
+
+## 🔌 API Details
+
+### Endpoint:
+
+```
+/api/gemini
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### File:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/app/api/gemini/route.ts
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Request:
 
-## Learn More
+```json
+{
+  "prompt": "the blue sky"
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Process:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Receives prompt
+* Sends to Gemini using `generateContent`
+* Gets AI response
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Response:
 
-## Deploy on Vercel
+```json
+{
+  "result": "AI generated text..."
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🤖 AI Used
+
+* Google Gemini API (for generating text responses)
+
+---
+
+## 🔐 Environment Variables
+
+Create a `.env.local` file and add:
+
+```
+GEMINI_API_KEY=your_api_key
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_key
+CLERK_SECRET_KEY=your_key
+```
+
+---
+
+## ▶️ Running Locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open:
+
+```
+http://localhost:3000/workflow
+```
+
+---
+
+## 🌐 Deployment
+
+* Deployed on **Vercel**
+* Environment variables configured in Vercel dashboard
+
+---
+
+## 🎯 Summary
+
+This project demonstrates how to:
+
+* Build a visual workflow system
+* Connect frontend with backend APIs
+* Integrate AI into applications
+* Manage data flow between components
+
+---
+
+## 🙌 Author
+
+Jenny
+
+---
+
+## 📹 Demo
+
+(Attach your demo video link here)
