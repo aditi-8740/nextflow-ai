@@ -148,10 +148,10 @@ This project demonstrates how to:
 
 ## 🙌 Author
 
-Jenny
+Aditi
 
 ---
 
 ## 📹 Demo
 
-(Attach your demo video link here)
+https://drive.google.com/file/d/1kU4KLNdq76_4IOuZ7vt452qC7Z-iCBdW/view?usp=sharing
